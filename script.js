@@ -87,6 +87,22 @@ function init() {
 function setupSockets() {
     if(!socket) return;
 
+    const syncStatus = document.getElementById('sync-status');
+    
+    socket.on('connect', () => {
+        if(syncStatus) {
+            syncStatus.style.background = 'var(--success)';
+            syncStatus.innerHTML = '<i class="fa-solid fa-cloud"></i> Live Sync On';
+        }
+    });
+
+    socket.on('disconnect', () => {
+        if(syncStatus) {
+            syncStatus.style.background = 'var(--danger)';
+            syncStatus.innerHTML = '<i class="fa-solid fa-cloud-disconnected"></i> Offline';
+        }
+    });
+
     socket.on('syncData', (serverData) => {
         manifestData = serverData;
         updateUI();
